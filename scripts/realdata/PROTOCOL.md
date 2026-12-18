@@ -8,7 +8,7 @@ Every change made after results were seen is logged in the "Deviations" section 
   Public, de-identified training sets A (hospital system A) and B (hospital system B), one `.psv` file per ICU stay.
 - Obtained from the official PhysioNet AWS Open Data mirror (`s3://physionet-open/challenge-2019/1.0.0/`)
   by `download_data.py`. Every file is MD5-verified against its S3 ETag, and the SHA-256 manifest is written next to the data.
-- The data are stored outside the repository (`D:/PhD-NU/data/physionet_sepsis2019/`) and are never committed.
+- The data are stored outside the repository (`data/physionet_sepsis2019/`) and are never committed.
 
 ## Prediction task (patient level, no future information)
 - Observation window: the first 6 ICU hours (`ICULOS` 1–6).
