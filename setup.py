@@ -10,7 +10,7 @@ from setuptools import find_packages, setup
 
 setup(
     name="selective-cdss",
-    version="1.2.13",
+    version="1.2.14",
     author="Chatchai Tritham, Chakkrit Snae Namahoot",
     author_email="chatchai.t@mail.rmutk.ac.th, chakkrits@nu.ac.th",
     description=(
