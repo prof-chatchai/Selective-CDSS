@@ -24,7 +24,7 @@ authors:
       Department of Computer Science and Information Technology, Faculty of
       Science, Naresuan University, Phitsanulok 65000, Thailand
 license: MIT
-repository-code: "https://github.com/ChatchaiTritham/Selective-CDSS"
+repository-code: "https://github.com/prof-chatchai/Selective-CDSS"
 version: 1.2.12
 keywords:
   - clinical decision support systems

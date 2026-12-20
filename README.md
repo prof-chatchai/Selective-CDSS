@@ -51,7 +51,7 @@ figures can be restyled or redrawn at any time **without** retraining.
 ## Installation
 
 ```bash
-git clone https://github.com/ChatchaiTritham/Selective-CDSS.git
+git clone https://github.com/prof-chatchai/Selective-CDSS.git
 cd Selective-CDSS
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -e .            # installs deps + the vendored basics_cdss package
@@ -59,8 +59,7 @@ pip install -e .            # installs deps + the vendored basics_cdss package
 
 ## Reproducing the results
 
-The analyses, JSON outputs, supplementary tables and figure of the ICT Express paper are in
-[`scripts/ictx/`](scripts/ictx/README.md); the release used by the paper is tag `v1.2.x`.
+The testbed analyses of the earlier ICT Express version are in [`scripts/ictx/`](scripts/ictx/README.md). The real-data, baseline, matched-comparison and selection-bias analyses of the manuscript "Certified false-negative control for selective clinical decision support under degraded data and site shift" are mapped to commands in the section *Reproducing the manuscript tables* below; the release for the manuscript is tag `v1.2.12`.
 
 ```bash
 python run_eval.py                  # COMPUTE: fixed seed 42; ~1 min on a standard CPU workstation
@@ -68,6 +67,40 @@ python scripts/generate_figures.py  # PLOT ONLY: redraw figures from results/ (n
 ```
 
 `run_eval.py` writes `real_results.json` (a root mirror plus the committed copy in `results/`) and, for convenience, calls the figure module at the end so a single command reproduces everything. The figures themselves are produced by `scripts/generate_figures.py`, which reads `results/real_results.json` and writes `fig_risk_coverage.{pdf,png}` and `fig_ablation.{pdf,png}` into both `figures/` and the repository root. Because the cohort, the train/calibration/test split, the random forest, the degradation operators, and the figure bootstrap are all seeded at 42, the JSON metrics and persisted figure arrays reproduce exactly run to run on the same machine. The PNG/PDF images depend on your matplotlib build, so the plotted data matches while the rendered bytes need not.
+
+## Reproducing the manuscript tables
+
+All commands run from the repository root with `python -I`. Real data are public
+(PhysioNet/CinC Challenge 2019 v1.0.0, eICU-CRD demo v2.0.1) and are not stored in the repository;
+`download_data.py` fetches and checksums them. Every analysis writes one JSON per run, so an
+interrupted run can be resumed.
+
+```bash
+pip install -e .
+python -I scripts/realdata/download_data.py data/physionet_sepsis2019
+python -I scripts/realdata/build_features.py data/physionet_sepsis2019 data/physionet_sepsis2019/features_w6.csv.gz
+```
+
+| Manuscript item | Command (n_runs = 50 unless stated) | Output |
+|---|---|---|
+| Main ICU protocol (Table 3 of the manuscript) | `python -I scripts/realdata/run_realdata.py data/physionet_sepsis2019/features_w6.csv.gz results/realdata` | `results/realdata/` |
+| Baselines, testbed and ICU (A5) | `python -I scripts/mlwa/run_mlwa.py real . <features> results/mlwa/real` and `... sim . results/mlwa/sim`, then `python -I scripts/mlwa/summarise.py results/mlwa` | `results/mlwa/` |
+| Subgroups (A6) | `python -I scripts/mlwa/run_subgroups.py <features> results/mlwa/subgroups` | `results/mlwa/subgroups/` |
+| Matched uncorrected rule (A7) | the A5 commands with the matched rule `tau_selemp` (`results/a7/{real,sim}/parts`) | `results/a7/` |
+| Selection bias, simulated (A8) | `python -I scripts/mlwa/a8_selection_bias.py`, `a8_laws.py` | `results/a8/` |
+| Selection bias, ICU scorers (A9) | `python -I scripts/realdata/a9_real_scorer_selection.py <features> results/a9/a9.json 2000` and `... results/a9/a9_seeds.json 1000 2026,2027,2028,2029,2030` | `results/a9/` |
+| Workload per 1000 patients | `python -I scripts/mlwa/a7_workload.py results/a7/real/parts results/a7/workload.json` | `results/a7/workload.json` |
+| Shift test, monitor, eICU (A1-A4) | `run_shift.py`, `run_monitor.py`, `run_shift_a4.py`, `run_eicu.py` in `scripts/realdata/` | `results/realdata_*`, `results/eicu*` |
+
+To check the manuscript tables against the committed per-run results:
+
+```bash
+python -I scripts/mlwa/check_manuscript_numbers.py   # prints ALL CHECKS PASSED or the differences
+```
+
+`scripts/realdata/PROTOCOL.md` records the protocol and each addendum (A1-A9) with its date and
+whether it was written before the corresponding run; A7-A9 were added after an editorial
+comment and are post hoc.
 
 ## Results and figures
 

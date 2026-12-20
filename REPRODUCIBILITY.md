@@ -7,7 +7,7 @@ data is involved.
 ## One command
 
 ```bash
-git clone https://github.com/ChatchaiTritham/Selective-CDSS.git
+git clone https://github.com/prof-chatchai/Selective-CDSS.git
 cd Selective-CDSS
 pip install -e .
 python run_eval.py            # COMPUTE: ~1 min on a standard CPU workstation

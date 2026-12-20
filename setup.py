@@ -10,17 +10,17 @@ from setuptools import find_packages, setup
 
 setup(
     name="selective-cdss",
-    version="1.0.0",
+    version="1.2.12",
     author="Chatchai Tritham, Chakkrit Snae Namahoot",
     author_email="chatchai.t@mail.rmutk.ac.th, chakkrits@nu.ac.th",
     description=(
         "Risk-controlled selective prediction (Learn-Then-Test conformal "
         "abstention) for clinical AI services under degraded data quality"
     ),
-    url="https://github.com/ChatchaiTritham/Selective-CDSS",
+    url="https://github.com/prof-chatchai/Selective-CDSS",
     packages=find_packages(where="src"),
     package_dir={"": "src"},
-    python_requires=">=3.9",
+    python_requires=">=3.10",
     install_requires=[
         "numpy",
         "pandas",
