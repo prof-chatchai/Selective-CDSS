@@ -1,0 +1,44 @@
+{
+ "within_AtoA|0.05|ltt_selective": {
+  "refused": 0,
+  "deferred": 383.41726168107226,
+  "missed": 1.9290993360891908,
+  "false_alarms": 469.5427784041086,
+  "caught": 58.396592759614194
+ },
+ "within_AtoA|0.05|sel_empirical": {
+  "refused": 0,
+  "deferred": 384.654891644745,
+  "missed": 2.8936490041337835,
+  "false_alarms": 421.93661530752854,
+  "caught": 56.26706751847677
+ },
+ "within_BtoB|0.05|ltt_selective": {
+  "refused": 0,
+  "deferred": 327.2198221092757,
+  "missed": 0.7750952986022875,
+  "false_alarms": 610.9123252858957,
+  "caught": 33.9135959339263
+ },
+ "within_BtoB|0.05|sel_empirical": {
+  "refused": 0,
+  "deferred": 400.10165184243965,
+  "missed": 1.5349428208386278,
+  "false_alarms": 501.8449809402796,
+  "caught": 31.006353240152457
+ },
+ "small100_A|0.05|ltt_selective": {
+  "refused": 50,
+  "deferred": null,
+  "missed": null,
+  "false_alarms": null,
+  "caught": null
+ },
+ "small100_A|0.05|sel_empirical": {
+  "refused": 0,
+  "deferred": 299.59163221846427,
+  "missed": 8.638356507578601,
+  "false_alarms": 343.88575723412265,
+  "caught": 48.154829011649745
+ }
+}

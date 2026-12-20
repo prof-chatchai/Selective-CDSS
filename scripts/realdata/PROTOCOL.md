@@ -179,3 +179,15 @@ python -I -W ignore scripts/realdata/run_monitor.py <DATA>/features_w6.csv.gz re
 python -I -W ignore scripts/realdata/run_eicu.py <EICU_DEMO_DIR> results/eicu 50
 ```
 Data manifest SHA-256 (sorted path/sha list): 82ba256812d9c7d8913159921811c114d8353fb4651631ad6a0c201ae48e9105.
+
+## Addendum A9 (2026-12-20, post hoc, added after editorial feedback; not pre-registered)
+Repeat of the A8 selection-bias check with the real ICU scorers. Per site, the scorer (LR or GB)
+is fitted on a stratified 40% split; scores of all held-out positives form the population and
+define the true retained FNR at each grid threshold. For n_pos in {50,100,200,400}, alpha in
+{0.05,0.10}, calibration positives are drawn with replacement; the matched uncorrected rule and
+the certified rule (same band m=0.10, grid, scan, delta=0.10) are applied, and the true retained
+FNR at the chosen threshold is compared with alpha. Main run: split seed 2026, 2,000 sets per cell
+(`results/a9/a9.json`); robustness: split seeds 2026-2030, 1,000 sets per cell
+(`results/a9/a9_seeds.json`). Script: `scripts/realdata/a9_real_scorer_selection.py`.
+The workload table (`results/a7/workload.json`, `scripts/mlwa/a7_workload.py`) is a
+re-expression of the A7 per-run results per 1,000 patients; no new runs.
