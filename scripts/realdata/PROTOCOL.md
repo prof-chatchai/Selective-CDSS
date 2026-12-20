@@ -191,3 +191,19 @@ FNR at the chosen threshold is compared with alpha. Main run: split seed 2026, 2
 (`results/a9/a9_seeds.json`). Script: `scripts/realdata/a9_real_scorer_selection.py`.
 The workload table (`results/a7/workload.json`, `scripts/mlwa/a7_workload.py`) is a
 re-expression of the A7 per-run results per 1,000 patients; no new runs.
+
+## Addendum A10 (2026-12-21, post hoc, added after internal review; not pre-registered)
+Written and committed before the run. Same 50 within-site splits as the main study
+(seed 1000+r, 40/20/40, both sites, alpha in {0.05, 0.10}, delta=0.10, m=0.10).
+Scorers fitted on the training fold only: LR (main study), LR-rank and GB-rank, where
+"-rank" maps scores through the ECDF of the scorer's own training-fold scores (fixed
+monotone map; spreads scores so the fixed band is comparable) and GB is
+HistGradientBoosting (lr 0.05, <=600 iterations, 15 leaves, min leaf 40, l2 1.0, early
+stopping on an internal 15% of the training fold). Rules on identical scores and folds:
+certified (tau_selcert), matched uncorrected (tau_selemp), SCRC-I (rules.scrc_i) and
+CRC on retained positives ((k_r+1)/(n_r+1) <= alpha, same band and scan; expectation-level).
+Reported per site x scorer x alpha x rule: refusals, violations (test retained FNR > alpha),
+mean retained FNR, coverage, and missed / false alarms / caught / deferred per 1,000.
+Primary question: does a better-ranking scorer lower the false alarms paid per retained miss
+avoided by certification? All results are reported whatever their direction.
+Script: `scripts/realdata/a10_scorers_scrc.py`; output `results/a10/`.
