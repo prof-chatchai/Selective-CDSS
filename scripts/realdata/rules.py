@@ -54,6 +54,20 @@ def tau_selcert(pc, yc, alpha, delta, m):
     return best
 
 
+def tau_selemp(pc, yc, alpha, m):
+    """Uncorrected counterpart of tau_selcert: same band, same retained-positive
+    count, same grid scan, but admits t when k/n <= alpha (no binomial test)."""
+    best = None
+    for t in GRID:
+        ret = (np.abs(pc - t) >= m) & (yc == 1)
+        n = int(ret.sum()); k = int((ret & (pc < t)).sum())
+        if n > 0 and k / n <= alpha:
+            best = t
+        else:
+            break
+    return best
+
+
 def refusal_floor(alpha, delta):
     return math.ceil(math.log(delta) / math.log(1 - alpha))
 

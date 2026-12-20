@@ -44,6 +44,11 @@ def evaluate(pc, yc, pt, yt, alpha, snc=None, snt=None):
         put("empirical", None, None, refused=True)
     else:
         put("empirical", np.abs(pt - t) >= M, pt >= t, np.abs(pt - t))
+    t = RL.tau_selemp(pc, yc, alpha, M)  # A7: uncorrected rule with the SAME band + retained FNR
+    if t is None:
+        put("sel_empirical", None, None, refused=True)
+    else:
+        put("sel_empirical", np.abs(pt - t) >= M, pt >= t, np.abs(pt - t))
     conf_t = np.maximum(pt, 1 - pt)
     c = B.sr_emp(pc, yc, alpha)
     if c is None:
