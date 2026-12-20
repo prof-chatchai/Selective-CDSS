@@ -101,8 +101,8 @@ _r6 = ROOT / "results/r6.json"
 if _r6.exists():
     Q = json.loads(_r6.read_text())
     ST = ["moderate", "severe", "mar", "mnar"]; LAB = ["MCAR\nmoderate", "MCAR\nsevere", "MAR", "MNAR"]
-    SER = [("full/empirical", BLUE, "Empirical, full cal."), ("full/selective_certified", ORANGE, "Selective-cert., full cal."),
-           ("half/empirical", BLUE, "Empirical, half cal."), ("half/selective_certified", ORANGE, "Selective-cert., half cal.")]
+    SER = [("full/empirical", BLUE, "Overall-FNR emp., full cal."), ("full/selective_certified", ORANGE, "Certified, full cal."),
+           ("half/empirical", BLUE, "Overall-FNR emp., half cal."), ("half/selective_certified", ORANGE, "Certified, half cal.")]
     fig, (a1, a2) = plt.subplots(2, 1, figsize=(W, 0.95 * W), constrained_layout=True,
                                  gridspec_kw={"height_ratios": [1.5, 1]})
     for i, st in enumerate(ST):
