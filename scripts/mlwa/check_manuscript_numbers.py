@@ -78,5 +78,18 @@ for k, want in W.items():
     v = w[k]; got = (round(v["deferred"]), round(v["missed"], 1), round(v["false_alarms"]), round(v["caught"], 1))
     expect(f"workload {k}", got, want)
 
+# A8 score-law ranges quoted in the text (alpha = 0.05)
+g = json.load(open(ROOT / "results/a8/laws_merged.json"))
+for n, want in (("50", (48, 62)), ("200", (36, 51)), ("1000", (16, 47))):
+    u = [v["unc"] for k, v in g.items() if k.split("|")[1:] == ["0.05", n]]
+    expect(f"A8 uncorrected range n={n}", (round(100 * min(u)), round(100 * max(u))), want)
+expect("A8 certified max", round(100 * max(v["cert"] for v in g.values()), 1), 7.8)
+
+# Result-key mapping: A5 stores the overall-FNR rule as "empirical"; "sel_empirical" is the A7 matched rule
+src = (ROOT / "scripts/mlwa/run_mlwa.py").read_text(encoding="utf-8")
+for fn, key in (("tau_emp(", "empirical"), ("tau_selemp(", "sel_empirical"), ("tau_selcert(", "ltt_selective")):
+    block = src[src.index("RL." + fn):][:200]
+    expect(f"key of {fn}", f'put("{key}"' in block, True)
+
 print("\n".join(bad) if bad else "ALL CHECKS PASSED")
 sys.exit(1 if bad else 0)

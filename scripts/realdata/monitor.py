@@ -11,6 +11,8 @@ LAMBDAS = (1.0, 2.0, 5.0, 10.0, 15.0)
 
 def first_alarm(x, alpha, delta, lambdas=LAMBDAS):
     """Index (1-based) of the first labelled retained positive at which E_t >= 1/delta, or None."""
+    if max(lambdas) * alpha >= 1:
+        raise ValueError("every bet needs lambda * alpha < 1 to keep factors positive")
     x = np.asarray(x, float)
     if len(x) == 0:
         return None
