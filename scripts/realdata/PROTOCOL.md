@@ -207,3 +207,7 @@ mean retained FNR, coverage, and missed / false alarms / caught / deferred per 1
 Primary question: does a better-ranking scorer lower the false alarms paid per retained miss
 avoided by certification? All results are reported whatever their direction.
 Script: `scripts/realdata/a10_scorers_scrc.py`; output `results/a10/`.
+
+
+## Addendum A12 (2026-12-22, post hoc, no protocol written before the run)
+Incremental net benefit of the certified rule over the matched uncorrected rule on the A10 within-site splits: dTP and dFA per 1,000 patients (retained patients only; outcomes after deferral unknown), break-even dFA/dTP, and dNB(w) = dTP - w*dFA for w = 1/100, 1/50, 1/20, 1/10. Bootstrap intervals resample the 50 overlapping splits and are descriptive only. Added in response to a simulated review asking for a decision-analytic view of the workload trade-off. Script `scripts/mlwa/a12_net_benefit.py`, output `results/a12/summary.csv`.

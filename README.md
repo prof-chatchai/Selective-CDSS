@@ -59,7 +59,7 @@ pip install -e .            # installs deps + the vendored basics_cdss package
 
 ## Reproducing the results
 
-The testbed analyses of the earlier ICT Express version are in [`scripts/ictx/`](scripts/ictx/README.md). The real-data, baseline, matched-comparison, selection-bias and scorer-comparison (A10, A11) analyses of the manuscript "Certified false-negative control for selective clinical decision support under degraded data and site shift" are mapped to commands in the section *Reproducing the manuscript tables* below; the release for the manuscript is tag `v1.2.14`.
+The testbed analyses of the earlier ICT Express version are in [`scripts/ictx/`](scripts/ictx/README.md). The real-data, baseline, matched-comparison, selection-bias and scorer-comparison (A10, A11) and net-benefit (A12) analyses of the manuscript "Certified false-negative control for selective clinical decision support under degraded data and site shift" are mapped to commands in the section *Reproducing the manuscript tables* below; the release for the manuscript is tag `v1.2.15`.
 
 ```bash
 python run_eval.py                  # COMPUTE: fixed seed 42; ~1 min on a standard CPU workstation
@@ -91,6 +91,7 @@ python -I scripts/realdata/build_features.py data/physionet_sepsis2019 data/phys
 | Selection bias, ICU scorers (A9) | `python -I scripts/realdata/a9_real_scorer_selection.py <features> results/a9/a9.json 2000` and `... results/a9/a9_seeds.json 1000 2026,2027,2028,2029,2030` | `results/a9/` |
 | Further scorers and selective competitors (A10) | `python -I -W ignore scripts/realdata/a10_scorers_scrc.py <features> results/a10 50` | `results/a10/` |
 | SCoRE comparison (A11, post hoc; plan in `scripts/realdata/A11.md`) | `python -I -W ignore scripts/realdata/a11.py <features>` (run from `scripts/realdata/`) | `results/a11/` |
+| Net benefit of certification vs matched uncorrected rule (A12, post hoc; reads `results/a10/runs.csv`) | `python scripts/mlwa/a12_net_benefit.py`; macros: `python scripts/mlwa/make_a12_macros.py <out.tex>` | `results/a12/` |
 | Workload per 1000 patients | `python -I scripts/mlwa/a7_workload.py results/a7/real/parts results/a7/workload.json` | `results/a7/workload.json` |
 | Shift test, monitor, eICU (A1-A4) | `run_shift.py`, `run_monitor.py`, `run_shift_a4.py`, `run_eicu.py` in `scripts/realdata/` | `results/realdata_*`, `results/eicu*` |
 
